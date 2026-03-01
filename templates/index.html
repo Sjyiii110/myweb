@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>深海回声 · 情绪疗愈智能体</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="ocean-bg">
+  <header class="main-header">
+    <h1>深海回声 · 情绪疗愈智能体</h1>
+    <p class="subtitle">选择一位海底伙伴，让烦恼装进漂流瓶，慢慢被海浪带走。</p>
+  </header>
+
+  <main class="container">
+    <!-- 情绪日历 -->
+    <section class="card emotion-calendar-card">
+      <h2>情绪日历</h2>
+      <p class="hint small">根据每天的对话，在日历上留下当天的小情绪表情。</p>
+      <div class="calendar-header">
+        <button type="button" class="calendar-nav" id="calendarPrev" aria-label="上一月">‹</button>
+        <span class="calendar-title" id="calendarTitle">2025年1月</span>
+        <button type="button" class="calendar-nav" id="calendarNext" aria-label="下一月">›</button>
+      </div>
+      <div class="calendar-weekdays">
+        <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+      </div>
+      <div class="calendar-days" id="calendarDays"></div>
+    </section>
+
+    <!-- 情绪便利贴：一整本叠放样式 -->
+    <section class="card sticky-notes-card">
+      <h2>情绪便利贴</h2>
+      <p class="hint small">点一下最上面那张，看看今天的小语～</p>
+      <div class="sticky-notes-pad" id="stickyNotesWrap">
+        <span class="sticky-pad-leaf sticky-pad-leaf--6" aria-hidden="true"></span>
+        <span class="sticky-pad-leaf sticky-pad-leaf--5" aria-hidden="true"></span>
+        <span class="sticky-pad-leaf sticky-pad-leaf--4" aria-hidden="true"></span>
+        <span class="sticky-pad-leaf sticky-pad-leaf--3" aria-hidden="true"></span>
+        <span class="sticky-pad-leaf sticky-pad-leaf--2" aria-hidden="true"></span>
+        <button type="button" class="sticky-pad-leaf sticky-pad-leaf--1 sticky-note" aria-label="今日小语">
+          <span class="sticky-note-text">今日小语</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 便利贴弹层：背景虚化 + 居中展示（初始无文字，避免出现“加载中”小字） -->
+    <div class="sticky-modal-overlay" id="stickyModalOverlay" aria-hidden="true">
+      <div class="sticky-modal-backdrop"></div>
+      <div class="sticky-modal-note" id="stickyModalNote">
+        <p class="sticky-modal-text" id="stickyModalText"></p>
+        <button type="button" class="sticky-modal-close" id="stickyModalClose" aria-label="关闭">×</button>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>1. 选择你的身份</h2>
+      <div class="age-group-list">
+        <button class="age-btn" data-age="小学生">小学生</button>
+        <button class="age-btn" data-age="中学生">中学生</button>
+        <button class="age-btn" data-age="大学生">大学生</button>
+        <button class="age-btn" data-age="打工人">打工人</button>
+      </div>
+      <p class="hint">身份仅作记录使用，不会存储任何个人隐私信息。</p>
+    </section>
+
+    <section class="card">
+      <h2>2. 选择一位海洋伙伴</h2>
+      <div class="creature-grid">
+        <a href="/chat" class="creature-card" data-creature="jellyfish">
+          <div class="creature-icon creature-jellyfish"></div>
+          <h3>水母 · 温柔体贴</h3>
+          <p>轻声细语、慢慢陪伴，适合情绪比较敏感、想被温柔对待的你。</p>
+        </a>
+        <a href="/chat" class="creature-card" data-creature="turtle">
+          <div class="creature-icon creature-turtle"></div>
+          <h3>海龟 · 热情憨厚</h3>
+          <p>像老朋友一样拍你肩膀，给你踏实、有点憨憨的安慰。</p>
+        </a>
+        <a href="/chat" class="creature-card" data-creature="dolphin">
+          <div class="creature-icon creature-dolphin"></div>
+          <h3>海豚 · 幽默风趣</h3>
+          <p>用玩笑和幽默化解焦虑，适合需要一点快乐火花的夜晚。</p>
+        </a>
+      </div>
+      <p class="hint" style="margin-top: 12px;"><a href="/diary" class="link-btn light">查看我的深海日记</a></p>
+    </section>
+  </main>
+
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
+

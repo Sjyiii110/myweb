@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>深海漂流瓶疗愈对话 - 深海回声</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="ocean-bg">
+  <header class="main-header">
+    <h1>深海漂流瓶疗愈对话</h1>
+    <p class="subtitle">把烦恼写进漂流瓶，交给海底的 Ta。</p>
+  </header>
+
+  <main class="container chat-layout">
+    <section class="card chat-left">
+      <h2>写下此刻的烦恼</h2>
+      <textarea id="userMessage" class="input-area" rows="5"
+                placeholder="想对 Ta 说些什么？可以是一件小事，也可以是很长很长的故事。"></textarea>
+      <div class="chat-controls">
+        <label for="creatureSelect">选择海洋伙伴：</label>
+        <select id="creatureSelect">
+          <option value="jellyfish">水母 · 温柔体贴</option>
+          <option value="turtle">海龟 · 热情憨厚</option>
+          <option value="dolphin">海豚 · 幽默风趣</option>
+        </select>
+        <button id="sendBottleBtn" class="primary-btn">装进漂流瓶并抛入海中</button>
+      </div>
+
+      <div class="bottle-wrapper">
+        <div id="bottleAnimation" class="bottle-animation">
+          <div class="bottle">
+            <div class="bottle-note" id="bottleNote" aria-hidden="true">
+              <span class="bottle-note-text" id="bottleNoteText"></span>
+            </div>
+          </div>
+          <div class="wave wave1"></div>
+          <div class="wave wave2"></div>
+        </div>
+        <p class="hint small">漂流瓶会在海面上慢慢漂远，几秒后海底伙伴会收到你的心事。</p>
+      </div>
+    </section>
+
+    <section class="card chat-right">
+      <h2>深海伙伴的回应</h2>
+      <div id="chatWindow" class="chat-window">
+        <!-- 对话消息会通过 JS 追加进来 -->
+      </div>
+      <p id="moodTag" class="mood-tag"></p>
+      <div class="bottom-links">
+        <a href="/" class="link-btn light">返回首页</a>
+        <a href="/diary" class="link-btn light">查看深海日记</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 使用 ES Module，让 chat.js 能正常 import main.js -->
+  <script type="module" src="/static/js/chat.js"></script>
+</body>
+</html>
+
